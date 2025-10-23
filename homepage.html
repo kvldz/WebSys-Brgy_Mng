@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBSD - Integrated Barangay Services Database</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+            <link rel="stylesheet" href="homepage.css">
+
+</head>
+<body>
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">IBSD</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Login</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="adminlogin.html">Admin Login</a></li>
+            <li><a class="dropdown-item" href="residentlogin.html">Resident Login</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Integrated Barangay Services Database</h1>
+            <p class="lead">A modern solution for efficient barangay governance and services.</p>
+            <a href="#features" class="btn btn-light btn-lg mt-4">Learn More</a>
+        </div>
+    </section>
+
+    <section id="features" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Core Features</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-users feature-icon"></i>
+                            <h5 class="card-title">Resident Records Management</h5>
+                            <p class="card-text">Securely store and update resident profiles, including household information, demographics, and contact details.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-file-alt feature-icon"></i>
+                            <h5 class="card-title">Service Request Tracking</h5>
+                            <p class="card-text">Keep records of resident requests for services (e.g., permits, certificates) with real-time status updates.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-cogs feature-icon"></i>
+                            <h5 class="card-title">Admin User Management</h5>
+                            <p class="card-text">A dedicated admin portal to manage resident data, approve or decline requests, and update barangay records.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Key Benefits</h2>
+            <div class="row text-center justify-content-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#efficiencyModal">
+                        <div class="card-body">
+                            <i class="fas fa-chart-line feature-icon"></i>
+                            <h5 class="card-title mt-3">Increased Efficiency</h5>
+                            <p class="card-text">Automate manual processes for records and requests...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#serviceModal">
+                        <div class="card-body">
+                            <i class="fas fa-users-cog feature-icon"></i>
+                            <h5 class="card-title mt-3">Improved Community Service</h5>
+                            <p class="card-text">Provide faster, more accurate service to residents...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">About the Barangay Information Management Office</h2>
+            <div class="row text-center justify-content-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#missionModal">
+                        <div class="card-body">
+                            <i class="fas fa-bullseye feature-icon"></i>
+                            <h5 class="card-title mt-3">Our Mission</h5>
+                            <p class="card-text">To streamline barangay-level governance and service delivery...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#visionModal">
+                        <div class="card-body">
+                            <i class="fas fa-eye feature-icon"></i>
+                            <h5 class="card-title mt-3">Our Vision</h5>
+                            <p class="card-text">To become the leading model for local government digital transformation...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card card-custom h-100 shadow-sm" data-bs-toggle="modal" data-bs-target="#valuesModal">
+                        <div class="card-body">
+                            <i class="fas fa-hands-helping feature-icon"></i>
+                            <h5 class="card-title mt-3">Core Values</h5>
+                            <p class="card-text">We are committed to integrity, innovation, and service...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="efficiencyModal" tabindex="-1" aria-labelledby="efficiencyLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="efficiencyLabel">Increased Efficiency</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            By automating manual tasks such as record-keeping and request processing, barangay staff can reduce time spent on paperwork and focus on providing quality service to residents. This improves productivity and ensures quicker response times.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="securityModal" tabindex="-1" aria-labelledby="securityLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="securityLabel">Enhanced Data Security</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            The system uses a secure centralized database to safeguard resident data. This reduces risks of unauthorized access, data breaches, and accidental loss, ensuring that personal information is always protected.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="serviceModal" tabindex="-1" aria-labelledby="serviceLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="serviceLabel">Improved Community Service</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            With all necessary information readily available in one platform, barangay staff can provide residents with faster, more reliable, and transparent services. This builds trust and strengthens community engagement.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="missionModal" tabindex="-1" aria-labelledby="missionLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="missionLabel">Our Mission</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            To streamline barangay-level governance and service delivery through a secure, comprehensive, and user-friendly digital platform.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="visionModal" tabindex="-1" aria-labelledby="visionLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="visionLabel">Our Vision</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            To become the leading model for local government digital transformation, empowering officials with data-driven insights to better serve their communities.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="valuesModal" tabindex="-1" aria-labelledby="valuesLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="valuesLabel">Core Values</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            We are committed to integrity, innovation, and service to ensure the platform is secure, efficient, and community-focused.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-dark text-white-50 py-3 text-center">
+        <div class="container">
+            <small>&copy; 2025 IBSD. All Rights Reserved.</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

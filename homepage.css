@@ -1,0 +1,71 @@
+        :root {
+            --maroon: #800000;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            background-color: var(--maroon) !important;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #fff !important;
+        }
+        .hero {
+            position: relative;
+            background: url('image/barangay-17-fb-cover-photo2.png') no-repeat center center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-weight: bold;
+            font-size: 2rem;
+            color: #333;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--maroon);
+            margin-bottom: 15px;
+        }
+        .card-custom {
+            border: none;
+            border-top: 4px solid var(--maroon);
+            transition: transform 0.2s ease;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            cursor: pointer;
+        }
+        footer {
+            background: #222;
+            color: #bbb;
+            padding: 20px 0;
+            text-align: center;
+        }
