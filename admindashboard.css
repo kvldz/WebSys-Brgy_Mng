@@ -1,0 +1,77 @@
+/*
+    ADMIN.CSS
+    Custom styles for the IBSD Admin Dashboard
+*/
+:root {
+    --maroon: #800000;
+}
+
+body {
+    background-color: #f4f7f6;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background-color: var(--maroon) !important;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: #fff !important;
+}
+
+/* Sidebar Styling */
+#sidebar {
+    width: 250px;
+    min-height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+    flex-shrink: 0;
+}
+
+#sidebar .nav-link {
+    color: #495057;
+    font-weight: 500;
+}
+
+#sidebar .nav-link.active {
+    background-color: var(--maroon);
+    color: white;
+}
+
+/* Main Content Area */
+#content {
+    min-height: calc(100vh - 56px);
+}
+
+/* Status Card Styles */
+.card.shadow {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.opacity-50 {
+    opacity: 0.5;
+}
+
+/* Table styles */
+.table th {
+    background-color: var(--maroon);
+    color: #fff;
+}
+
+.footer {
+    
+}
