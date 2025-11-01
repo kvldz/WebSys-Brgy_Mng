@@ -47,7 +47,6 @@
       padding-right: 2.5rem;
     }
 
-    /* Responsive adjustments */
     @media (max-width: 991px) {
       .col-md-9 img {
         width: 80%;

@@ -7,7 +7,7 @@ $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 $options = [
-    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
 ];
 
@@ -25,24 +25,30 @@ if ($email === '' || $password === '') {
     exit;
 }
 
-$stmt = $pdo->prepare("SELECT id, password FROM admins WHERE email = ?");
+$stmt = $pdo->prepare("SELECT id, name, password, status FROM admins WHERE email = ?");
 $stmt->execute([$email]);
 $user = $stmt->fetch();
 
-if ($user) {
-    if (password_verify($password, $user['password'])) {
-        session_start();
-        $_SESSION['admin_id'] = $user['id'];
-        $_SESSION['admin_email'] = $email;
-
-        echo "<script>alert('Login successful!'); window.location.href='admin_dashboard.html';</script>";
-        exit;
-    } else {
-        echo "<script>alert('Incorrect password.'); window.location.href='adminLogin.html';</script>";
-        exit;
-    }
-} else {
+if (!$user) {
     echo "<script>alert('No account found with that email.'); window.location.href='adminLogin.html';</script>";
+    exit;
+}
+
+if ($user['status'] !== 'approved') {
+    echo "<script>alert('Your account is pending approval by the main admin.'); window.location.href='adminLogin.html';</script>";
+    exit;
+}
+
+if (password_verify($password, $user['password'])) {
+    session_start();
+    $_SESSION['admin_id'] = $user['id'];
+    $_SESSION['admin_email'] = $email;
+    $_SESSION['admin_name'] = $user['name'];
+
+    echo "<script>alert('Login successful!'); window.location.href='admin_dashboard.php';</script>";
+    exit;
+} else {
+    echo "<script>alert('Incorrect password.'); window.location.href='adminLogin.html';</script>";
     exit;
 }
 ?>

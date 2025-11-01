@@ -2,18 +2,25 @@ document.addEventListener("DOMContentLoaded", function() {
   const form = document.querySelector("form");
   const email = form.querySelector("input[name='email']");
   const phone = form.querySelector("input[name='phone']");
-  const picture = form.querySelector("input[name='profile']");
-  const preview = document.getElementById("profilePreview");
+
+  const togglePassword = document.querySelector("#togglePassword");
+  const password = document.querySelector("#password");
+  const icon = togglePassword.querySelector("i");
+
+  togglePassword.addEventListener("click", () => {
+    const type = password.getAttribute("type") === "password" ? "text" : "password";
+    password.setAttribute("type", type);
+    icon.classList.toggle("fa-eye");
+    icon.classList.toggle("fa-eye-slash");
+  });
 
   form.addEventListener("submit", function(e) {
-    // Email must end with .com
     if (!email.value.endsWith(".com")) {
       alert("Email must end with .com");
       e.preventDefault();
       return;
     }
 
-    // Phone must be numbers only
     const phonePattern = /^[0-9]+$/;
     if (!phonePattern.test(phone.value)) {
       alert("Phone number must contain numbers only");
@@ -21,7 +28,6 @@ document.addEventListener("DOMContentLoaded", function() {
       return;
     }
 
-    // All fields must be filled
     const inputs = form.querySelectorAll("input[required]");
     for (let input of inputs) {
       if (input.value.trim() === "") {
@@ -31,19 +37,4 @@ document.addEventListener("DOMContentLoaded", function() {
       }
     }
   });
-
-  // Profile picture preview
-  if (picture) {
-    picture.addEventListener("change", function() {
-      const file = picture.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          preview.src = e.target.result;
-          preview.style.display = "block";
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-  }
 });

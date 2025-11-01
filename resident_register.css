@@ -1,0 +1,107 @@
+    :root {
+      --maroon: #800000;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+    }
+
+    .navbar {
+      background-color: var(--maroon) !important;
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: #fff !important;
+    }
+
+    section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .login-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .login-header svg {
+      width: 60px;
+      height: 60px;
+      color: var(--maroon);
+    }
+
+    .btn-login {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+
+    @media (max-width: 991px) {
+      .col-md-9 img {
+        width: 80%;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .col-md-9 {
+        text-align: center;
+      }
+
+      .col-md-8 {
+        margin-top: 2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .login-header svg {
+        width: 50px;
+        height: 50px;
+      }
+
+      .login-header span {
+        font-size: 1.5rem;
+      }
+
+      .btn-login {
+        width: 100%;
+        font-size: 1rem;
+      }
+
+      .form-control-lg {
+        font-size: 0.95rem;
+        padding: 0.75rem;
+      }
+    }
+
+    footer {
+      background-color: var(--maroon);
+      color: #fff;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+    }
+  
+
+.input-group-text {
+  background-color: #fff;
+  border-left: none;
+}
+
+.input-group .form-control:focus {
+  box-shadow: none;
+  border-color: #800000;
+}
+
+.input-group .input-group-text i {
+  color: #800000;
+}

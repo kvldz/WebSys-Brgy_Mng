@@ -1,0 +1,88 @@
+:root {
+  --maroon: #800000;
+  --gold: #ffcc00;
+  --light-bg: #f8f9fa;
+  --text-dark: #212529;
+}
+
+body {
+  background-color: var(--light-bg);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-dark);
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--maroon) !important;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  color: #fff !important;
+}
+
+.navbar .nav-link {
+  color: #fff !important;
+  transition: color 0.2s ease-in-out;
+}
+
+.navbar .nav-link:hover {
+  color: var(--gold) !important;
+}
+
+.dropdown-menu {
+  border-radius: 0.5rem;
+}
+
+/* Headings */
+.text-maroon {
+  color: var(--maroon);
+}
+
+/* Table Styling */
+.table-maroon {
+  background-color: var(--maroon);
+}
+
+.table thead th {
+  vertical-align: middle;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Buttons */
+.btn-success {
+  background-color: #198754;
+  border: none;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #157347;
+}
+
+.btn-danger:hover {
+  background-color: #bb2d3b;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 0.5rem;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}

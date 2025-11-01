@@ -1,49 +1,71 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['admin_id'])) {
+    header('Location: adminlogin.html');
+    exit();
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | IBSD - BIMO</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="admindashboard.css"> </head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | IBSD - BIMO</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="admindashboard.css">
+</head>
 <body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="admin_dashboard.php">
+      <i class="fas fa-server me-2 text-warning"></i>IBSD Admin
+    </a>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="admin_dashboard.html">
-                <i class="fas fa-server me-2"></i>IBSD Admin
-            </a>
-            
-            <div class="collapse navbar-collapse justify-content-end">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link text-warning" href="#">
-                            <i class="fas fa-bell"></i>
-                            <span class="badge rounded-pill bg-danger position-absolute translate-middle-x">4</span>
-                        </a>
-                    </li>
-                    
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fas fa-user-shield me-1"></i> Welcome, Secretary!
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
-                            <li><a class="dropdown-item" href="admin_profile.html"><i class="fas fa-cog me-2"></i>Settings</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="adminlogin.html"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item dropdown">
+          <a 
+            class="nav-link dropdown-toggle d-flex align-items-center" 
+            href="#" 
+            id="adminDropdown" 
+            role="button" 
+            data-bs-toggle="dropdown" 
+            aria-expanded="false"
+          >
+            <i class="fas fa-user-shield me-2 text-warning"></i>
+            <span class="fw-semibold text-white">
+              Welcome, <span class="text-warning"><?php echo htmlspecialchars($_SESSION['admin_name']); ?></span>!
+            </span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item text-danger" href="logout.php">
+                <i class="fas fa-sign-out-alt me-2"></i>Logout
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
 
     <div class="d-flex">
         <div id="sidebar" class="bg-light p-3 border-end">
             <h6 class="text-uppercase text-muted mt-2 mb-3">Core Modules</h6>
             <ul class="nav nav-pills flex-column">
-                <li class="nav-item"><a class="nav-link active" href="admin_dashboard.html"><i class="fas fa-chart-line me-2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link active" href="admin_dashboard.php"><i class="fas fa-chart-line me-2"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="admin_approval.php"><i class="fas fa-user-check me-2"></i> Admin Approval</a></li>
                 <li class="nav-item"><a class="nav-link" href="resident_management.html"><i class="fas fa-users me-2"></i> Residents</a></li>
                 <li class="nav-item"><a class="nav-link" href="certificate_management.html"><i class="fas fa-file-alt me-2"></i> Certificates</a></li>
                 <li class="nav-item"><a class="nav-link" href="blotter_management.html"><i class="fas fa-gavel me-2"></i> Blotter/KP</a></li>
@@ -190,6 +212,23 @@
                 </div>
             </div> </div> </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+  fetch('admin.php')
+    .then(response => response.json())
+    .then(data => {
+      if (data.loggedIn) {
+        document.getElementById('adminName').textContent = data.name;
+      } else {
+        window.location.href = 'adminlogin.html';
+      }
+    })
+    .catch(err => {
+      console.error('Error fetching admin name:', err);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
 </body>
 </html>

@@ -1,7 +1,4 @@
-/*
-    ADMIN.CSS
-    Custom styles for the IBSD Admin Dashboard
-*/
+
 :root {
     --maroon: #800000;
 }
@@ -26,7 +23,6 @@ body {
     color: #fff !important;
 }
 
-/* Sidebar Styling */
 #sidebar {
     width: 250px;
     min-height: calc(100vh - 56px);
@@ -45,12 +41,10 @@ body {
     color: white;
 }
 
-/* Main Content Area */
 #content {
     min-height: calc(100vh - 56px);
 }
 
-/* Status Card Styles */
 .card.shadow {
     border: none;
     border-radius: 10px;
@@ -66,7 +60,6 @@ body {
     opacity: 0.5;
 }
 
-/* Table styles */
 .table th {
     background-color: var(--maroon);
     color: #fff;
