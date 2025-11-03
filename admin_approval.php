@@ -72,14 +72,14 @@ if (isset($_GET['action'])) {
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
-    <link rel="stylesheet" href="admin_approval.css">
+  <link rel="stylesheet" href="admindashboard.css">
 
 
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+   <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
     <div class="container-fluid">
-      <a class="navbar-brand" href="admin_dashboard.php">
+      <a class="navbar-brand fw-bold" href="admin_dashboard.php">
         <i class="fas fa-server me-2 text-warning"></i>IBSD Admin
       </a>
 
@@ -90,14 +90,7 @@ if (isset($_GET['action'])) {
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
         <ul class="navbar-nav ms-auto">
           <li class="nav-item dropdown">
-            <a 
-              class="nav-link dropdown-toggle d-flex align-items-center" 
-              href="#" 
-              id="adminDropdown" 
-              role="button" 
-              data-bs-toggle="dropdown" 
-              aria-expanded="false"
-            >
+            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               <i class="fas fa-user-shield me-2 text-warning"></i>
               <span class="fw-semibold text-white">
                 Welcome, <span class="text-warning"><?php echo htmlspecialchars($_SESSION['admin_name']); ?></span>!
@@ -105,17 +98,46 @@ if (isset($_GET['action'])) {
             </a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminDropdown">
               <li><hr class="dropdown-divider"></li>
-              <li>
-                <a class="dropdown-item text-danger" href="logout.php">
-                  <i class="fas fa-sign-out-alt me-2"></i>Logout
-                </a>
-              </li>
+              <li><a class="dropdown-item text-danger" href="logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
             </ul>
           </li>
         </ul>
       </div>
     </div>
   </nav>
+
+  <div class="d-flex flex-column flex-lg-row">
+
+    <div id="sidebar" class="bg-light p-3 border-end shadow-sm" style="min-width:250px;">
+      <h6 class="text-uppercase text-muted mt-2 mb-3">Core Modules</h6>
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item"><a class="nav-link" href="admin_dashboard.php"><i class="fas fa-chart-line me-2"></i> Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link active" href="admin_approval.php"><i class="fas fa-user-check me-2"></i> Admin Approval</a></li>
+        <li class="nav-item"><a class="nav-link" href="resident_management.php"><i class="fas fa-users me-2"></i> Residents</a></li>
+      </ul>
+
+      <h6 class="text-uppercase text-muted mt-4 mb-3">For Approval / To-Do Tasks</h6>
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item"><a class="nav-link" href="pending_assistance.php"><i class="fas fa-hand-holding-heart me-2 text-danger"></i> Assistance Requests</a></li>
+        <li class="nav-item"><a class="nav-link" href="pending_certificates.php"><i class="fas fa-file-signature me-2 text-primary"></i> Certificate Requests</a></li>
+        <li class="nav-item"><a class="nav-link" href="pending_permits.php"><i class="fas fa-clipboard-check me-2 text-success"></i> Permit Requests</a></li>
+      </ul>
+
+      <h6 class="text-uppercase text-muted mt-4 mb-3">Data & Reports</h6>
+      <ul class="nav nav-pills flex-column">
+        <li class="nav-item"><a class="nav-link" href="reports.php"><i class="fas fa-chart-bar me-2"></i> Reports & Stats</a></li>
+        <li class="nav-item"><a class="nav-link" href="announcement_editor.php"><i class="fas fa-bullhorn me-2"></i> Announcements</a></li>
+      </ul>
+    </div>
+
+    <div id="content" class="p-4 flex-grow-1 unique-container">
+      <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between mb-4">
+        <div>
+          <h1 class="fw-bold text-dark mb-1">Administrative Overview</h1>
+          <p class="text-muted mb-0">Monitor system insights and ongoing activities at a glance.</p>
+        </div>
+      </div>
+
 
   <div class="container my-5">
     <div class="text-center mb-4">

@@ -1,0 +1,116 @@
+  :root {
+      --maroon: #800000;
+      --surface: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    #sidebar {
+      width: 250px;
+      min-height: calc(100vh - 56px);
+      position: sticky;
+      top: 56px;
+      transition: var(--transition);
+    }
+
+    #sidebar .nav-link {
+      color: #333;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    #sidebar .nav-link:hover {
+      background-color: rgba(128, 0, 0, 0.1);
+      color: var(--maroon);
+    }
+
+    #sidebar .nav-link.active {
+      background-color: var(--maroon);
+      color: #fff;
+    }
+
+    .unique-container {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7fa 100%);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px var(--shadow);
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 15px var(--shadow);
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    .stat-card h6 {
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: #6c757d;
+      margin-bottom: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-card h2 {
+      font-weight: 700;
+      color: #212529;
+    }
+
+    .icon-box {
+      padding: 15px;
+      border-radius: 12px;
+    }
+
+    .data-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px var(--shadow);
+      transition: var(--transition);
+    }
+
+    .data-card-header {
+      padding: 15px 20px;
+      font-weight: 600;
+      color: #343a40;
+      border-bottom: 1px solid #e9ecef;
+      background: linear-gradient(90deg, #fafafa, #ffffff);
+    }
+
+    .data-card-body {
+      padding: 30px 20px;
+    }
+
+    .data-card-footer {
+      padding: 12px 20px;
+      border-top: 1px solid #e9ecef;
+    }
+
+    @media (max-width: 991px) {
+      #sidebar {
+        width: 100%;
+        position: relative;
+        top: 0;
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+      }
+    }
